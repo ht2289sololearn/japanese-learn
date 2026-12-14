@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日語入門學習</title>
+<meta name="claude:search" content="給零基礎中文使用者的日語入門學習程式。從平假名、片假名開始，依主題學習日常用語與基礎文法，可點擊聆聽日語發音、翻閃卡、做選擇題測驗，並記錄已學會的句子。朱紅與白的日式介面，畫有富士山和鳥居，像語言學習 App 或單字卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1012);--ink:light-dark(#22161a,#fbeff0);--mute:light-dark(#6e5d62,#c9b3b7);
+--blue:#c63a2c;--blue2:light-dark(#fcecea,#3a1a1a);--red:light-dark(#2547a8,#9db4ff);--line:light-dark(#f0dcd9,#4a2a2a);--card:light-dark(#ffffff,#241618);--ok:#1f9d6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0}
+.fr{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+header{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding-block:28px 0}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+header p{margin:10px 0 18px;color:#ffe3df;max-width:34em}
+.stats{display:flex;gap:28px;flex-wrap:wrap;padding-bottom:22px}
+.stats b{display:block;font-size:30px;line-height:1}
+.stats span{font-size:14px;color:#ffd5cf}
+header svg{width:100%;height:auto;display:block;max-height:240px}
+
+nav.units{background:var(--blue2);border-bottom:1px solid var(--line)}
+nav.units .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+nav.units button{flex:none;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;white-space:nowrap}
+nav.units button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav.units small{opacity:.7;margin-left:6px}
+
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;padding-block:28px 48px}
+.unit-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.unit-head h2{font-size:clamp(26px,3.4vw,36px)}
+.unit-head p{margin:6px 0 0;color:var(--mute)}
+.modes{display:flex;background:var(--blue2);border-radius:12px;padding:4px}
+.modes button{padding:6px 16px;border-radius:9px;font-weight:500}
+.modes button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002;color:var(--blue)}
+:root[data-theme=dark] .modes button[aria-pressed=true]{color:#fff}
+
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.row.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.play{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.row .f{font-size:22px;line-height:1.2}
+.row .p{color:var(--red);font-size:14px;letter-spacing:.02em}
+.row .z{color:var(--mute);font-size:15px}
+.row .n{font-size:14px;color:var(--mute);margin-top:4px;padding-left:10px;border-left:2px solid var(--line)}
+.chk{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk svg{width:20px;height:20px}
+
+.flash{display:grid;gap:16px;justify-items:center}
+.card{width:100%;max-width:560px;min-height:300px;border-radius:22px;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:28px;position:relative}
+.card.back{background:var(--card);color:var(--ink);border:2px solid var(--blue)}
+.card .f{font-size:clamp(30px,5vw,44px);line-height:1.15}
+.card .p{color:#ffe0a8;margin-top:10px}
+.card.back .p{color:var(--red)}
+.card .z{font-size:22px;margin-top:8px}
+.card .hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;opacity:.7}
+.card .cnt{position:absolute;top:14px;right:18px;font-size:14px;opacity:.75}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+
+.quiz{max-width:620px}
+.qbar{height:8px;background:var(--blue2);border-radius:9px;overflow:hidden;margin-bottom:20px}
+.qbar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-size:15px;color:var(--mute)}
+.qf{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.qf .f{font-size:clamp(28px,4vw,38px);line-height:1.15}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:17px}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.result{text-align:center;padding:36px 16px;border:1px solid var(--line);border-radius:20px}
+.result b{display:block;font-size:64px;color:var(--blue);line-height:1}
+:root[data-theme=dark] .result b{color:#ff9a8c}
+
+aside{display:grid;gap:18px;align-content:start}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.box h3{font-size:18px;margin-bottom:10px}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:6px 0}
+.box .fr{font-size:18px}
+.tip{background:var(--blue2);border:0}
+.prog{display:grid;gap:8px}
+.prog div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px}
+.prog s{display:block;height:8px;border-radius:9px;background:var(--line);text-decoration:none;overflow:hidden}
+.prog s i{display:block;height:100%;background:var(--ok)}
+.set{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.set input{accent-color:var(--blue)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:18px}
+.warn{font-size:13px;color:var(--mute);margin-top:8px}
+
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}header .wrap{grid-template-columns:minmax(0,1fr)}header svg{max-height:150px}}
+@media(max-width:520px){.row{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;padding:10px}.play{width:44px;height:44px}.row .f{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>從零開始學日語</h1>
+   <p>十個單元：先學會平假名和片假名，再學每天用得到的句子，最後打好基礎文法。每句都能按下聆聽日語發音。</p>
+   <div class="stats">
+    <div><b id="sDone">0</b><span>句已學會</span></div>
+    <div><b id="sTotal">0</b><span>句全部內容</span></div>
+    <div><b id="sBest">–</b><span>最佳測驗分數</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 420 240" aria-hidden="true">
+   <circle cx="322" cy="62" r="36" fill="#fff" opacity=".92"/>
+   <path d="M70 240L196 100q14-12 28 0l140 140z" fill="#8a2a20"/>
+   <path d="M210 92q7 0 14 8l140 140H210z" fill="#5c1d17" opacity=".45"/>
+   <path d="M168 132l28-32q14-12 28 0l30 32-14 9-14-12-14 13-14-12-15 12z" fill="#fff"/>
+   <path d="M0 240v-30q60-16 120-4t110 2 100-8 90 6v34z" fill="#a8322a"/>
+   <g fill="#2a1414">
+    <rect x="20" y="110" width="136" height="10" rx="4"/><rect x="26" y="120" width="124" height="9"/>
+    <rect x="36" y="146" width="104" height="8"/><rect x="46" y="120" width="12" height="120"/><rect x="118" y="120" width="12" height="120"/>
+    <rect x="83" y="129" width="10" height="17"/>
+   </g>
+   <rect x="20" y="110" width="136" height="3" fill="#ff8f7d" opacity=".6"/>
+   <text x="200" y="226" fill="#fff" font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="28">こんにちは</text>
+  </svg>
+ </div>
+</header>
+
+<nav class="units" aria-label="單元"><div class="wrap" id="units"></div></nav>
+
+<main><div class="wrap">
+ <section>
+  <div class="unit-head">
+   <div><h2 id="uTitle"></h2><p id="uDesc"></p></div>
+   <div class="modes" role="group" aria-label="學習模式">
+    <button id="mList" aria-pressed="true">句子</button>
+    <button id="mFlash" aria-pressed="false">閃卡</button>
+    <button id="mQuiz" aria-pressed="false">測驗</button>
+   </div>
+  </div>
+  <div id="stage"></div>
+ </section>
+ <aside>
+  <div class="box tip"><h3 id="tipT">本單元重點</h3><div id="tip"></div></div>
+  <div class="box"><h3>學習進度</h3><div class="prog" id="prog"></div></div>
+  <div class="box">
+   <h3>發音設定</h3>
+   <div class="set"><label for="rate">語速</label><input type="range" id="rate" min="0.7" max="1.2" step="0.1" value="0.8"><span id="rateV">0.8×</span></div>
+   <p class="warn" id="voiceNote">正在準備語音…</p>
+  </div>
+ </aside>
+</div></main>
+<footer><div class="wrap">藍字是羅馬拼音，方便還不熟假名時參考，請以語音為準。發音音檔由開源語音合成 Open JTalk 產生，使用 MMDAgent 的「Mei」語音（CC-BY 3.0，名古屋工業大學）。學習紀錄只存在這台裝置的瀏覽器裡。</div></footer>
+
+<script>
+{
+const U=[
+{id:"hira",t:"平假名",d:"日文的基本字母。一行五個音，母音順序永遠是 a、i、u、e、o。先把這張表念熟，就能拼出所有日文發音。",
+tip:`<ul><li>五個母音：あ a（啊）、い i（衣）、う u（嘴不嘟的「烏」）、え e（欸）、お o（喔）。</li><li>每一行就是「子音＋五個母音」：か行 = ka ki ku ke ko。</li><li>特別的音：し shi、ち chi、つ tsu、ふ fu。</li><li>ん 是單獨的鼻音 n，不能放在字首。</li></ul>`,
+w:[
+["あ い う え お","a i u e o","母音行","あ、い、う、え、お"],
+["か き く け こ","ka ki ku ke ko","か行","か、き、く、け、こ"],
+["さ し す せ そ","sa shi su se so","さ行","さ、し、す、せ、そ"],
+["た ち つ て と","ta chi tsu te to","た行","た、ち、つ、て、と"],
+["な に ぬ ね の","na ni nu ne no","な行","な、に、ぬ、ね、の"],
+["は ひ ふ へ ほ","ha hi fu he ho","は行","は、ひ、ふ、へ、ほ"],
+["ま み む め も","ma mi mu me mo","ま行","ま、み、む、め、も"],
+["や ゆ よ","ya yu yo","や行","や、ゆ、よ"],
+["ら り る れ ろ","ra ri ru re ro","ら行（r 輕彈舌，介於 l 和 d 之間）","ら、り、る、れ、ろ"],
+["わ を ん","wa o n","わ行與ん（を 只當助詞用）","わ、を、ん"],
+["が ぎ ぐ げ ご","ga gi gu ge go","濁音：加兩點「゛」變有聲","が、ぎ、ぐ、げ、ご"],
+["ざ じ ず ぜ ぞ","za ji zu ze zo","濁音 ざ行","ざ、じ、ず、ぜ、ぞ"],
+["だ ぢ づ で ど","da ji zu de do","濁音 だ行","だ、ぢ、づ、で、ど"],
+["ば び ぶ べ ぼ","ba bi bu be bo","濁音 ば行","ば、び、ぶ、べ、ぼ"],
+["ぱ ぴ ぷ ぺ ぽ","pa pi pu pe po","半濁音：加圈「゜」","ぱ、ぴ、ぷ、ぺ、ぽ"],
+["きゃ きゅ きょ","kya kyu kyo","拗音：小的 ゃゅょ 和前字合成一拍","きゃ、きゅ、きょ"],
+["がっこう","gakkō","學校：小 っ 表示停頓一拍，う 拉長音"]]},
+{id:"kata",t:"片假名",d:"片假名和平假名讀音一樣，主要用來寫外來語。很多字其實就是英文，念出來就猜得到意思。",
+tip:`<ul><li>長音用「ー」表示：コーヒー（kōhī）。</li><li>外來語裡英文的子音後面會補母音：milk → ミルク miruku。</li><li>容易混淆：シ shi／ツ tsu、ソ so／ン n，看筆劃方向分辨。</li></ul>`,
+w:[
+["ア イ ウ エ オ","a i u e o","片假名母音行","ア、イ、ウ、エ、オ"],
+["コーヒー","kōhī","咖啡（coffee）"],
+["ミルク","miruku","牛奶（milk）"],
+["パン","pan","麵包"],
+["タクシー","takushī","計程車（taxi）"],
+["ホテル","hoteru","飯店（hotel）"],
+["トイレ","toire","廁所（toilet）"],
+["コンビニ","konbini","便利商店（convenience store）"],
+["スマホ","sumaho","智慧型手機"],
+["テレビ","terebi","電視"],
+["アイスクリーム","aisu kurīmu","冰淇淋"],
+["レストラン","resutoran","餐廳"]]},
+{id:"hello",t:"問候與禮貌",d:"打招呼、道謝、道歉。日本人很重視禮貌，記住幾個萬用句就很好用。",
+tip:`<ul><li><b>すみません</b> 超萬用：對不起、不好意思、叫服務生、甚至表示感謝都可以。</li><li>對朋友可以說 <b>ありがとう</b>，對店員、長輩說 <b>ありがとうございます</b>。</li><li>句尾 <b>です／ます</b> 是禮貌體，初學一律用這種說法最安全。</li></ul>`,
+w:[
+["おはようございます","ohayō gozaimasu","早安"],
+["こんにちは","konnichiwa","你好（白天）"],
+["こんばんは","konbanwa","晚上好"],
+["さようなら","sayōnara","再見（較正式、較久不見）"],
+["またね","mata ne","再見囉（朋友）"],
+["おやすみなさい","oyasumi nasai","晚安（睡前）"],
+["ありがとうございます","arigatō gozaimasu","謝謝"],
+["どういたしまして","dō itashimashite","不客氣"],
+["すみません","sumimasen","不好意思／對不起"],
+["ごめんなさい","gomen nasai","對不起（道歉）"],
+["お願いします","onegai shimasu","拜託了／麻煩你"],
+["お元気ですか？","o-genki desu ka?","你好嗎？"],
+["元気です。","genki desu.","我很好。"],
+["いただきます","itadakimasu","我要開動了（吃飯前）"],
+["ごちそうさまでした","gochisōsama deshita","謝謝招待（吃飽後）"]]},
+{id:"me",t:"自我介紹",d:"第一次見面的固定說法：はじめまして → 名字 → よろしくお願いします。",
+tip:`<ul><li>句型：<b>A は B です</b> = A 是 B。這裡的 は 當助詞，念 <b>wa</b>。</li><li>介紹自己不加「さん」，叫別人才加：リンさん。</li><li>最後一定說 <b>よろしくお願いします</b>（請多指教）。</li></ul>`,
+w:[
+["はじめまして。","hajimemashite.","初次見面。"],
+["私はリンです。","watashi wa Rin desu.","我是林。（外國人名字用片假名寫）"],
+["リンと申します。","Rin to mōshimasu.","敝姓林。（更禮貌）"],
+["台湾から来ました。","Taiwan kara kimashita.","我從台灣來。"],
+["台湾人です。","Taiwan-jin desu.","我是台灣人。"],
+["学生です。","gakusei desu.","我是學生。"],
+["会社員です。","kaishain desu.","我是上班族。"],
+["よろしくお願いします。","yoroshiku onegai shimasu.","請多指教。"],
+["お名前は？","o-namae wa?","您叫什麼名字？"],
+["日本語は少しだけ話せます。","nihongo wa sukoshi dake hanasemasu.","我只會說一點日文。"],
+["わかりません。","wakarimasen.","我不懂。"],
+["もう一度お願いします。","mō ichido onegai shimasu.","請再說一次。"],
+["ゆっくりお願いします。","yukkuri onegai shimasu.","請說慢一點。"],
+["英語は話せますか？","eigo wa hanasemasu ka?","您會說英文嗎？"]]},
+{id:"num",t:"數字與價格",d:"日文數字很規律：十一就是「十一」(jū-ichi)，二十就是「二十」(ni-jū)。",
+tip:`<ul><li>4 有 <b>よん／し</b>、7 有 <b>なな／しち</b>、9 有 <b>きゅう／く</b> 兩種念法，日常多用前者。</li><li>錢的單位是 <b>円 en</b>：百円 hyaku-en、千円 sen-en。</li><li>注意變音：300 さんびゃく、600 ろっぴゃく、800 はっぴゃく。</li></ul>`,
+w:[
+["ゼロ","zero","0"],["一（いち）","ichi","1","いち"],["二（に）","ni","2","に"],["三（さん）","san","3","さん"],["四（よん）","yon","4","よん"],["五（ご）","go","5","ご"],["六（ろく）","roku","6","ろく"],["七（なな）","nana","7","なな"],["八（はち）","hachi","8","はち"],["九（きゅう）","kyū","9","きゅう"],["十（じゅう）","jū","10","じゅう"],
+["十一（じゅういち）","jū-ichi","11","じゅういち"],["二十（にじゅう）","ni-jū","20","にじゅう"],["百（ひゃく）","hyaku","100","ひゃく"],["三百（さんびゃく）","san-byaku","300","さんびゃく"],["千（せん）","sen","1,000","せん"],["一万（いちまん）","ichi-man","10,000","いちまん"],
+["いくらですか？","ikura desu ka?","多少錢？"],["千五百円です。","sen-gohyaku en desu.","1,500 日圓。"],["一つ","hitotsu","一個"],["二つ","futatsu","兩個"]]},
+{id:"food",t:"餐廳與咖啡廳",d:"從進門被問幾位，到點餐、結帳。",
+tip:`<ul><li>進店店員會說「いらっしゃいませ」（歡迎光臨），不用回答，點頭即可。</li><li>點餐萬用句：<b>〇〇をください</b>（請給我〇〇）。</li><li>結帳通常拿帳單到櫃台，日本餐廳<b>不收小費</b>。</li></ul>`,
+w:[
+["何名様ですか？","nanmei-sama desu ka?","請問幾位？（店員）"],
+["二人です。","futari desu.","兩位。"],
+["メニューをください。","menyū o kudasai.","請給我菜單。"],
+["これをください。","kore o kudasai.","請給我這個。"],
+["コーヒーを一つください。","kōhī o hitotsu kudasai.","請給我一杯咖啡。"],
+["おすすめは何ですか？","osusume wa nan desu ka?","推薦什麼？","おすすめはなんですか？"],
+["お水をください。","o-mizu o kudasai.","請給我水。"],
+["肉は食べられません。","niku wa taberaremasen.","我不能吃肉。"],
+["おいしい！","oishii!","好吃！"],
+["お会計お願いします。","o-kaikei onegai shimasu.","麻煩結帳。"],
+["カードで払えますか？","kādo de haraemasu ka?","可以刷卡嗎？"],
+["ご飯","gohan","飯"],["お茶","o-cha","茶"],["ビール","bīru","啤酒"]]},
+{id:"shop",t:"購物",d:"便利商店、藥妝店、服飾店都用得到。",
+tip:`<ul><li>便利商店店員常問「袋はご利用ですか？」（需要袋子嗎？），回答「はい」或「いいえ、大丈夫です」。</li><li><b>大丈夫です</b> 可以用來婉拒：不用了，沒關係。</li><li>買東西要求免稅：<b>免税できますか？</b></li></ul>`,
+w:[
+["見ているだけです。","mite iru dake desu.","我只是看看。"],
+["傘はありますか？","kasa wa arimasu ka?","有雨傘嗎？"],
+["試着してもいいですか？","shichaku shite mo ii desu ka?","可以試穿嗎？"],
+["もっと大きいのはありますか？","motto ōkii no wa arimasu ka?","有大一點的嗎？"],
+["高いですね。","takai desu ne.","好貴喔。"],
+["これにします。","kore ni shimasu.","我要這個。"],
+["袋はいりません。","fukuro wa irimasen.","不用袋子。","袋は要りません。"],
+["大丈夫です。","daijōbu desu.","不用了／沒關係。"],
+["免税できますか？","menzei dekimasu ka?","可以免稅嗎？"],
+["レシートをください。","reshīto o kudasai.","請給我收據。"]]},
+{id:"go",t:"問路與交通",d:"找車站、搭電車、坐計程車。",
+tip:`<ul><li><b>〇〇はどこですか？</b>（〇〇在哪裡？）接上任何地點就能問。</li><li>方向：<b>右</b> migi、<b>左</b> hidari、<b>まっすぐ</b> massugu（直走）。</li><li>計程車說「〇〇までお願いします」= 請到〇〇。</li></ul>`,
+w:[
+["駅はどこですか？","eki wa doko desu ka?","車站在哪裡？"],
+["トイレはどこですか？","toire wa doko desu ka?","廁所在哪裡？"],
+["ここから遠いですか？","koko kara tōi desu ka?","離這裡遠嗎？"],
+["近いです。","chikai desu.","很近。"],
+["右","migi","右邊"],
+["左","hidari","左邊"],
+["まっすぐ","massugu","直走"],
+["この電車は新宿に行きますか？","kono densha wa Shinjuku ni ikimasu ka?","這班電車有到新宿嗎？"],
+["東京駅までお願いします。","Tōkyō-eki made onegai shimasu.","請到東京車站。（計程車）"],
+["切符はどこで買えますか？","kippu wa doko de kaemasu ka?","車票在哪裡買？"],
+["道に迷いました。","michi ni mayoimashita.","我迷路了。"]]},
+{id:"time",t:"時間與日期",d:"幾點、星期、今天明天。",
+tip:`<ul><li>時間：數字＋<b>時</b> ji（點）＋數字＋<b>分</b> fun/pun（分）。</li><li>注意：4 點 = <b>よじ</b>、7 點 = <b>しちじ</b>、9 點 = <b>くじ</b>。</li><li>星期都是「〇曜日」youbi，跟中文的「星期日月火水木金土」對應。</li></ul>`,
+w:[
+["今何時ですか？","ima nanji desu ka?","現在幾點？"],
+["三時です。","sanji desu.","三點。"],
+["今日","kyō","今天"],["明日","ashita","明天"],["昨日","kinō","昨天"],
+["朝","asa","早上"],["夜","yoru","晚上"],
+["月曜日","getsuyōbi","星期一"],["火曜日","kayōbi","星期二"],["水曜日","suiyōbi","星期三"],["木曜日","mokuyōbi","星期四"],["金曜日","kin'yōbi","星期五"],["土曜日","doyōbi","星期六"],["日曜日","nichiyōbi","星期日"],
+["また明日会いましょう。","mata ashita aimashō.","明天見吧。"]]},
+{id:"gram",t:"基礎文法",d:"日文語序是「主詞＋受詞＋動詞」，動詞放最後。靠助詞標示每個詞的角色。",
+tip:`<ul><li><b>は</b>（wa）：主題，「至於…」。<b>を</b>（o）：動作的對象。<b>に</b>：時間、目的地。<b>で</b>：地點、方式。</li><li>句尾加 <b>か</b> 就變問句，不用改語序。</li><li><b>です</b>（是）→ 否定 <b>じゃないです</b>；<b>ます</b>（動詞）→ 否定 <b>ません</b>，過去 <b>ました</b>。</li></ul>`,
+w:[
+["これは本です。","kore wa hon desu.","這是書。（A は B です）"],
+["これは本じゃないです。","kore wa hon ja nai desu.","這不是書。（否定）"],
+["これは本ですか？","kore wa hon desu ka?","這是書嗎？（句尾加 か）"],
+["学生でした。","gakusei deshita.","（以前）是學生。（過去）"],
+["私はコーヒーを飲みます。","watashi wa kōhī o nomimasu.","我喝咖啡。（を 標受詞）"],
+["飲みません。","nomimasen.","不喝。（ます → ません）"],
+["飲みました。","nomimashita.","喝了。（ます → ました）"],
+["東京に行きます。","Tōkyō ni ikimasu.","去東京。（に 標目的地）"],
+["駅で会います。","eki de aimasu.","在車站見面。（で 標地點）"],
+["食べます","tabemasu","吃"],["見ます","mimasu","看"],["行きます","ikimasu","去"],["来ます","kimasu","來"],["します","shimasu","做"],
+["これ・それ・あれ","kore / sore / are","這個／那個（近你）／那個（遠處）","これ、それ、あれ"]]}
+];
+
+const K="jaLearn1";let S={done:{},best:null,unit:"hira",mode:"list",rate:.8};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+S.rate=Math.min(1.2,Math.max(.7,+S.rate||.8));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=(u,i)=>u+":"+i;
+const say=w=>w[3]||w[0].replace(/\(e\)|\(ne\)|\(s\)/g,"").replace(/…/g,"");
+const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg>',chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'};
+
+let voice=null,T=null;
+const note=t=>$("voiceNote").textContent=t;
+const pickVoice=()=>{try{const v=(speechSynthesis.getVoices()||[]).filter(x=>/^ja/i.test(x.lang));voice=v.find(x=>/ja-JP/i.test(x.lang))||v[0]||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+note("正在準備語音…");
+(async()=>{try{T=await window.claude?.use?.("tts")}catch(e){T=null}
+ note("按下藍色喇叭按鈕聆聽日語發音（已內建錄好的音檔）。")})();
+const browserSay=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(voice)u.voice=voice;u.rate=S.rate;speechSynthesis.speak(u)}catch(e){note("這個瀏覽器無法播放語音，請參考紅字拼音。")}};
+const speak=t=>{if(T){T.speak(t,{language:"ja",rate:S.rate}).catch(err=>{const c=err&&err.code;
+  if(c==="not_granted"){T=null;note("語音功能已被關閉，改用瀏覽器語音。");browserSay(t)}
+  else if(c==="rate_limited")note("播放太頻繁了，請稍等幾秒再按。");
+  else if(c!=="viewer_stopped"&&c!=="replaced")browserSay(t)});return}
+ browserSay(t)};
+
+const A=new Audio();A.preload="none";
+const play=i=>{const u=unit(),w=u.w[i];try{A.pause();A.src="a/"+u.id+"-"+i+".mp3";A.playbackRate=S.rate;A.preservesPitch=true;A.webkitPreservesPitch=true;
+ const p=A.play();if(p)p.then(()=>note("正在播放錄好的日語發音。")).catch(e=>{if(e&&e.name==="AbortError")return;note("音檔播放失敗，改用語音朗讀。");speak(say(w))})}catch(e){speak(say(w))}};
+const unit=()=>U.find(u=>u.id===S.unit)||U[0];
+const total=U.reduce((a,u)=>a+u.w.length,0);
+const doneIn=u=>u.w.filter((_,i)=>S.done[key(u.id,i)]).length;
+
+function head(){
+ $("sDone").textContent=Object.keys(S.done).filter(k=>S.done[k]).length;
+ $("sTotal").textContent=total;$("sBest").textContent=S.best==null?"–":S.best+"%";
+ $("units").innerHTML=U.map((u,i)=>`<button data-u="${u.id}" aria-pressed="${u.id===S.unit}">${i+1}. ${u.t}<small>${doneIn(u)}/${u.w.length}</small></button>`).join("");
+ $("prog").innerHTML=U.map(u=>{const p=Math.round(doneIn(u)/u.w.length*100);return `<div><span>${u.t}</span><s><i style="width:${p}%"></i></s><span>${p}%</span></div>`}).join("");
+ const u=unit();$("uTitle").textContent=u.t;$("uDesc").textContent=u.d;$("tip").innerHTML=u.tip;
+ ["List","Flash","Quiz"].forEach(m=>$("m"+m).setAttribute("aria-pressed",S.mode===m.toLowerCase()));
+}
+
+function list(){const u=unit();
+ $("stage").innerHTML=`<div class="list">${u.w.map((w,i)=>{const d=!!S.done[key(u.id,i)];return `<div class="row${d?" done":""}">
+ <button class="play" data-say="${i}" aria-label="聆聽 ${esc(w[0])}">${IC.play}</button>
+ <div><div class="f fr">${esc(w[0])}</div><div class="p">${esc(w[1])}</div><div class="z">${esc(w[2])}</div></div>
+ <button class="chk" data-chk="${i}" aria-pressed="${d}" aria-label="標記為已學會">${IC.chk}</button></div>`}).join("")}</div>`}
+
+let fc={i:0,back:false,order:[]};
+function flash(){const u=unit();if(fc.order.length!==u.w.length)fc.order=u.w.map((_,i)=>i);
+ const i=fc.order[fc.i],w=u.w[i];
+ $("stage").innerHTML=`<div class="flash">
+ <button class="card${fc.back?" back":""}" id="card" aria-label="翻面">
+  <span class="cnt">${fc.i+1} / ${u.w.length}</span>
+  ${fc.back?`<span><span class="f fr" style="display:block">${esc(w[0])}</span><span class="p" style="display:block">${esc(w[1])}</span><span class="z" style="display:block">${esc(w[2])}</span></span>`
+   :`<span><span class="f fr" style="display:block">${esc(w[0])}</span></span>`}
+  <span class="hint">${fc.back?"":"先想想意思，再點一下翻面"}</span>
+ </button>
+ <div class="ctrl">
+  <button class="btn" id="fPrev">上一張</button>
+  <button class="btn pri" id="fSay">聆聽</button>
+  <button class="btn" id="fShuf">打亂順序</button>
+  <button class="btn ${S.done[key(u.id,i)]?"":"red"}" id="fKnow">${S.done[key(u.id,i)]?"已學會 ✓":"我會了"}</button>
+  <button class="btn" id="fNext">下一張</button>
+ </div></div>`}
+
+let qz=null;
+function mkQuiz(){const u=unit(),pool=[...u.w.keys()].sort(()=>Math.random()-.5).slice(0,Math.min(8,u.w.length));
+ qz={u:u.id,n:0,score:0,qs:pool.map(i=>{const others=[...u.w.keys()].filter(j=>j!==i&&u.w[j][2]!==u.w[i][2]).sort(()=>Math.random()-.5).slice(0,3);return{i,opts:[i,...others].sort(()=>Math.random()-.5),ans:null}})}}
+function quiz(){if(!qz||qz.u!==S.unit)mkQuiz();const u=unit();
+ if(qz.n>=qz.qs.length){const pct=Math.round(qz.score/qz.qs.length*100);
+  if(S.best==null||pct>S.best){S.best=pct;save();head()}
+  $("stage").innerHTML=`<div class="result quiz"><b>${pct}%</b><p>答對 ${qz.score} / ${qz.qs.length} 題。${pct===100?"太棒了，可以前往下一單元！":pct>=60?"不錯！把答錯的句子再聽幾次。":"別灰心，先回「句子」模式多聽幾遍。"}</p><div class="ctrl"><button class="btn pri" id="qAgain">再測一次</button><button class="btn" id="qList">回到句子</button></div></div>`;return}
+ const q=qz.qs[qz.n],w=u.w[q.i];
+ $("stage").innerHTML=`<div class="quiz"><div class="qbar"><i style="width:${qz.n/qz.qs.length*100}%"></i></div>
+ <div class="q">第 ${qz.n+1} 題，共 ${qz.qs.length} 題：這是什麼意思？</div>
+ <div class="qf"><button class="play" data-qsay="1" aria-label="聆聽">${IC.play}</button><span class="f fr">${esc(w[0])}</span></div>
+ <div class="opts">${q.opts.map(j=>{let c="";if(q.ans!=null){if(j===q.i)c="right";else if(j===q.ans)c="wrong"}return `<button data-opt="${j}" class="${c}" ${q.ans!=null?"disabled":""}>${esc(u.w[j][2])}</button>`}).join("")}</div>
+ ${q.ans!=null?`<p class="q" style="margin-top:14px">讀音：<span style="color:var(--red)">${esc(w[1])}</span></p><div class="ctrl" style="justify-content:flex-start"><button class="btn pri" id="qNext">${qz.n+1<qz.qs.length?"下一題":"看結果"}</button></div>`:""}</div>`;
+ if(q.ans==null)play(q.i)}
+
+function render(){head();({list,flash,quiz})[S.mode]()}
+
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const u=unit();
+ if(t.dataset.u){S.unit=t.dataset.u;fc={i:0,back:false,order:[]};qz=null;save();render();return}
+ if(t.id==="mList"||t.id==="mFlash"||t.id==="mQuiz"){S.mode=t.id.slice(1).toLowerCase();if(S.mode==="quiz")qz=null;save();render();return}
+ if(t.dataset.say!=null){play(+t.dataset.say);return}
+ if(t.dataset.chk!=null){const k=key(u.id,+t.dataset.chk);S.done[k]=!S.done[k];if(!S.done[k])delete S.done[k];save();render();return}
+ if(t.id==="card"){fc.back=!fc.back;if(fc.back)play(fc.order[fc.i]);flash();return}
+ if(t.id==="fNext"||t.id==="fPrev"){fc.i=(fc.i+(t.id==="fNext"?1:-1)+u.w.length)%u.w.length;fc.back=false;flash();return}
+ if(t.id==="fSay"){play(fc.order[fc.i]);return}
+ if(t.id==="fShuf"){fc.order=[...u.w.keys()].sort(()=>Math.random()-.5);fc.i=0;fc.back=false;flash();return}
+ if(t.id==="fKnow"){const k=key(u.id,fc.order[fc.i]);S.done[k]=true;save();head();fc.i=(fc.i+1)%u.w.length;fc.back=false;flash();return}
+ if(t.dataset.qsay){play(qz.qs[qz.n].i);return}
+ if(t.dataset.opt!=null){const q=qz.qs[qz.n];q.ans=+t.dataset.opt;if(q.ans===q.i){qz.score++;S.done[key(u.id,q.i)]=true;save();head()}quiz();return}
+ if(t.id==="qNext"){qz.n++;quiz();return}
+ if(t.id==="qAgain"){qz=null;quiz();return}
+ if(t.id==="qList"){S.mode="list";save();render();return}
+});
+document.addEventListener("keydown",e=>{if(S.mode!=="flash"||/INPUT/.test(e.target.tagName))return;
+ if(e.key==="ArrowRight")$("fNext")?.click();else if(e.key==="ArrowLeft")$("fPrev")?.click();else if(e.key===" "&&e.target===document.body){e.preventDefault();$("card")?.click()}});
+$("rate").value=S.rate;$("rateV").textContent=S.rate+"×";
+$("rate").addEventListener("input",e=>{S.rate=+e.target.value;A.playbackRate=S.rate;$("rateV").textContent=S.rate+"×";save()});
+render();
+}
+</script>
+</body>
+</html>
