@@ -5,3 +5,9 @@
 純靜態網頁，用 GitHub Pages 就能分享。學習進度只存在使用者自己的瀏覽器。
 
 發音音檔：Open JTalk，MMDAgent「Mei」語音（CC-BY 3.0，名古屋工業大學）。
+
+## 完整課程（course/）
+
+`course/` 是另一個更完整的版本：五十音（字源、記憶法、注音近似）、12 條發音規則、26 課文法（N5–N4）、500 多個分類單字、93 個動詞變化器、10 段情境會話，以及可記錄熟練度的假名／單字測驗。發音使用瀏覽器內建的日語語音。
+
+網址：https://ht2289sololearn.github.io/japanese-learn/course/

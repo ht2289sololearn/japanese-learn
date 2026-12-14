@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日語從零開始</title>
+<meta name="claude:search" content="給中文母語者的互動式日語課程，從五十音開始，一路到 JLPT N5、N4 文法。可以點假名聽發音、看字源和記憶法，做假名與單字測驗，查五百多個分類單字，用動詞變化器看所有變化形，並練習十段旅遊與生活情境會話。藍白配色、朱紅點綴的線上教科書與練習本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1222);--ink:light-dark(#16181d,#eceef5);--mute:light-dark(#585f70,#a5acc0);
+--ai:light-dark(#1c3a8c,#9db2ff);--deep:light-dark(#1c3a8c,#141d3d);--shu:light-dark(#d33a25,#ff6e5a);
+--soft:light-dark(#eef2fb,#161e38);--line:light-dark(#d6ddeb,#2a3456);--card:light-dark(#ffffff,#111830);
+--ok:light-dark(#1a7f4b,#5fd39a);--bad:light-dark(#c62e1f,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+[lang=ja],.jp{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+.kf{font-family:"Klee One","Noto Sans JP",serif;font-weight:600}
+h1,h2,h3,h4{line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4.4vw,44px);font-weight:900;margin:0 0 12px}
+h3{font-size:22px;margin:36px 0 12px}
+h4{font-size:18px;margin:26px 0 8px;color:var(--ai)}
+p{margin:0 0 12px}
+a{color:var(--ai)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto}
+
+/* 頁首 */
+.top{background:var(--deep);color:#fff;padding-block:22px 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(30px,4.6vw,46px);font-weight:900;letter-spacing:.02em}
+.top h1 span{font-family:"Klee One",serif;font-weight:600;color:#ffb3a7;margin-left:.3em}
+.top p{margin:6px 0 0;color:#d7def5;max-width:60ch}
+.rate{display:flex;gap:6px;align-items:center;font-size:14px;color:#d7def5}
+.rate button{background:transparent;border:1px solid #6f86c9;color:#fff;border-radius:99px;padding:6px 14px;min-height:40px}
+.rate button[aria-pressed=true]{background:#fff;color:#1c3a8c;border-color:#fff}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:18px;scrollbar-width:none}
+nav.tabs a{flex:none;color:#d7def5;text-decoration:none;padding:12px 16px 14px;border-radius:10px 10px 0 0;font-weight:700;min-height:44px}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav.tabs a:hover{color:#fff}
+nav.tabs a[aria-current=page]:hover{color:var(--ink)}
+
+.view{display:none}.view.on{display:block}
+.lead{font-size:17px;color:var(--mute);max-width:70ch}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+
+/* 控制元件 */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:10px 16px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ai);color:var(--bg);font-weight:700}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px}
+.btn.pri{background:var(--shu);border-color:var(--shu);color:#fff;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--bg);font-weight:700}
+input[type=search],input[type=text],select{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;min-height:44px}
+.say{border:0;background:var(--soft);color:var(--ai);border-radius:99px;width:36px;height:36px;flex:none;display:inline-grid;place-items:center;vertical-align:middle}
+.say svg{width:18px;height:18px}
+.say:hover{background:var(--ai);color:var(--bg)}
+label.tg{display:inline-flex;gap:8px;align-items:center;min-height:44px}
+label.tg input{width:20px;height:20px;accent-color:var(--shu)}
+
+/* 五十音表 */
+.kana-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.kgrid{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));gap:6px}
+.kgrid .rl{display:grid;place-items:center;font-size:13px;color:var(--mute);font-weight:700}
+.kgrid .ch{font-size:13px;text-align:center;color:var(--mute);font-weight:700;padding-bottom:2px}
+.kc{position:relative;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px 6px;text-align:center;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.kc b{font-family:"Klee One","Noto Sans JP",serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);line-height:1.05}
+.kc small{font-size:13px;color:var(--mute)}
+.kc .k2{font-size:15px;color:var(--mute);font-family:"Noto Sans JP",sans-serif}
+.kc:hover{border-color:var(--ai)}
+.kc[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--bg)}
+.kc[aria-pressed=true] small,.kc[aria-pressed=true] .k2{color:var(--bg)}
+.kc i{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%}
+.kc i.m1{background:var(--bad)}.kc i.m2{background:#e0a420}.kc i.m3{background:var(--ok)}
+.blank{border:1px dashed var(--line);border-radius:12px;opacity:.35}
+.hide-r .kc small{visibility:hidden}
+
+.det{position:sticky;top:12px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.det .big{background:var(--soft);display:flex;align-items:center;justify-content:center;gap:28px;padding:22px 16px}
+.det .big b{font-family:"Klee One",serif;font-weight:600;font-size:clamp(84px,11vw,132px);line-height:1}
+.det .big .alt{font-size:52px;color:var(--mute)}
+.det .body{padding:18px 20px 20px}
+.det .ro{font-size:26px;font-weight:900;color:var(--shu)}
+.det dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px 12px;margin:12px 0 0}
+.det dt{color:var(--mute);font-size:14px}
+.det dd{margin:0}
+.det .x{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.mini .kc{min-height:66px}
+.rowname{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pair{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);display:flex;gap:14px;align-items:center}
+.pair .kf{font-size:40px;line-height:1;white-space:nowrap}
+.pair p{margin:0;font-size:15px}
+
+/* 文字區塊 */
+.tbl{border-collapse:collapse;width:100%;margin:8px 0 14px;background:var(--card)}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-size:15px}
+.pat{background:var(--soft);border-radius:12px;padding:14px 16px;margin:10px 0 14px;font-size:18px}
+.tip,.warn{border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15.5px}
+.tip{background:var(--soft)}
+.tip::before{content:"小訣竅　";font-weight:900;color:var(--ai)}
+.warn{background:light-dark(#fff1ee,#2a1616)}
+.warn::before{content:"注意　";font-weight:900;color:var(--shu)}
+ruby rt{font-size:.55em;color:var(--mute)}
+.nofuri rt{display:none}
+
+/* 發音 */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.rule{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--card)}
+.rule h3{margin:0 0 8px;font-size:20px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ex button{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 12px;text-align:left;min-height:44px;font-size:15px}
+.ex button b{font-family:"Noto Sans JP",sans-serif;font-size:19px;margin-right:6px}
+.ex button:hover{border-color:var(--ai)}
+.beats{display:flex;gap:4px;margin:8px 0}
+.beats span{background:var(--ai);color:var(--bg);border-radius:8px;padding:6px 10px;font-family:"Noto Sans JP",sans-serif;font-size:20px}
+.pitch{display:inline-flex;gap:2px;align-items:flex-end;height:44px;margin-right:6px;vertical-align:middle}
+.pitch span{display:inline-block;font-family:"Noto Sans JP",sans-serif;font-size:18px;padding:0 3px;border-top:3px solid transparent}
+.pitch .h{border-top-color:var(--shu);transform:translateY(-12px)}
+
+/* 練習 */
+.quiz{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.qcard{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+.qcard .q{background:var(--soft);min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;text-align:center;gap:6px}
+.qcard .q b{font-family:"Klee One",serif;font-weight:600;font-size:clamp(70px,12vw,120px);line-height:1}
+.qcard .q b.long{font-family:"Noto Sans TC",sans-serif;font-size:clamp(30px,5vw,44px);font-weight:900}
+.qcard .q .hint{color:var(--mute);font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:18px}
+.opts button{border:2px solid var(--line);background:var(--card);border-radius:14px;min-height:64px;font-size:22px;font-weight:700}
+.opts button.jpo{font-family:"Noto Sans JP",sans-serif}
+.opts button:hover{border-color:var(--ai)}
+.opts button.good{border-color:var(--ok);background:light-dark(#e6f6ee,#12301f)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fdecea,#341616)}
+.typer{display:flex;gap:10px;padding:18px}
+.typer input{flex:1}
+.fb{padding:0 18px 18px;min-height:46px;font-weight:700}
+.fb.good{color:var(--ok)}.fb.wrong{color:var(--bad)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.weak{display:flex;flex-wrap:wrap;gap:6px}
+.weak span{border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-family:"Klee One",serif;font-size:22px;font-weight:600;background:var(--card)}
+.weak span small{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--bad);margin-left:4px}
+.set{display:grid;gap:14px}
+.set > div > span{display:block;font-size:14px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+
+/* 文法 */
+.lessons{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start}
+.llist{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:6px}
+.llist button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:9px 10px;min-height:44px;font-size:15px;align-items:baseline}
+.llist button span{flex:none;color:var(--mute);font-size:13px;width:2.6em}
+.llist button[aria-current=true]{background:var(--ai);color:var(--bg)}
+.llist button[aria-current=true] span{color:var(--bg)}
+.llist button .dn{margin-left:auto;color:var(--ok);flex:none}
+.lesson{max-width:820px}
+.lesson .lv{display:inline-block;background:var(--shu);color:#fff;border-radius:8px;padding:2px 10px;font-size:14px;font-weight:700;margin-bottom:10px}
+.lesson h2{font-size:clamp(26px,3.6vw,38px)}
+.goal{font-size:18px;margin:12px 0 18px;padding-left:14px;border-left:4px solid var(--shu)}
+.lesson ul,.lesson ol{padding-left:1.3em}
+.lesson li{margin-bottom:6px}
+.exs{display:grid;gap:8px}
+.exl{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.exl .jp{font-size:19px;line-height:2}
+.exl .zh{color:var(--mute);font-size:15px}
+details.dr{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
+details.dr summary{padding:12px 16px;cursor:pointer;min-height:44px;font-weight:700}
+details.dr div{padding:0 16px 14px;font-size:18px}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.lmobile{display:none}
+
+/* 單字 */
+.wtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.wtools input{flex:1 1 220px}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+.w{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.w .t{font-family:"Noto Sans JP",sans-serif;font-size:21px;font-weight:700;line-height:1.2}
+.w .r{font-family:"Noto Sans JP",sans-serif;font-size:14px;color:var(--mute)}
+.w .m{font-size:15px}
+.w > div{flex:1}
+.w .cat{font-size:12px;color:var(--mute)}
+.flash{max-width:560px;margin:0 auto;text-align:center}
+.fcard{border:1px solid var(--line);border-radius:22px;background:var(--card);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;margin-bottom:14px}
+.fcard .t{font-family:"Noto Sans JP",sans-serif;font-size:clamp(36px,7vw,56px);font-weight:700;line-height:1.15}
+.fcard .r{font-family:"Noto Sans JP",sans-serif;font-size:20px;color:var(--mute)}
+.fcard .m{font-size:22px;font-weight:700;color:var(--shu)}
+.fbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.count{color:var(--mute);font-size:14px;margin-bottom:8px}
+
+/* 動詞 */
+.vtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.vhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin:6px 0 14px}
+.vhead .t{font-family:"Noto Sans JP",sans-serif;font-size:clamp(36px,6vw,54px);font-weight:700;line-height:1.1}
+.vhead .g{background:var(--shu);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;font-size:15px}
+.vforms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.vf{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.vf .n{font-size:14px;color:var(--mute);font-weight:700}
+.vf .f{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.vf .f b{font-family:"Noto Sans JP",sans-serif;font-size:24px}
+.vf .f small{font-family:"Noto Sans JP",sans-serif;color:var(--mute);font-size:14px;display:block}
+.vf p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.why{background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+
+/* 會話 */
+.dlg{max-width:820px;display:grid;gap:12px;margin-top:16px}
+.ln{display:flex;gap:12px;align-items:flex-start}
+.ln .who{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--soft);color:var(--ai);text-align:center;line-height:1.1}
+.ln.r{flex-direction:row-reverse}
+.ln.r .who{background:var(--shu);color:#fff}
+.bub{border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--card);max-width:620px}
+.ln.r .bub{background:var(--soft)}
+.bub .jp{font-size:19px;line-height:2}
+.bub .zh{color:var(--mute);font-size:15px}
+.bub .row{display:flex;gap:8px;align-items:flex-start}
+.keys{max-width:820px;margin-top:18px}
+
+/* 路線 */
+.steps{display:grid;gap:0;position:relative;margin-top:8px}
+.st{display:grid;grid-template-columns:130px 40px minmax(0,1fr);gap:0 14px;align-items:start}
+.st .wk{font-weight:900;color:var(--ai);padding-top:6px;text-align:right}
+.st .dot{position:relative;height:100%;display:flex;justify-content:center}
+.st .dot::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--line)}
+.st:first-child .dot::before{top:14px}.st:last-child .dot::before{bottom:auto;height:14px}
+.st .dot i{position:relative;margin-top:8px;width:20px;height:20px;border-radius:50%;background:var(--shu);border:4px solid var(--bg)}
+.st .tx{padding:0 0 26px}
+.st .tx h3{margin:0 0 4px;font-size:21px}
+.st .tx p{margin:0 0 6px;color:var(--mute)}
+.daily{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.daily div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+.daily b{display:block;font-size:26px;color:var(--shu);font-weight:900}
+.ff{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.ff div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);display:flex;gap:10px;align-items:center}
+.ff .t{font-family:"Noto Sans JP",sans-serif;font-size:24px;font-weight:700}
+.ff p{margin:0;font-size:14.5px}
+.ff s{color:var(--mute)}
+.soft{background:var(--soft)}
+footer{color:var(--mute);font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+
+@media(max-width:900px){
+ .kana-top,.quiz{grid-template-columns:minmax(0,1fr)}
+ .det{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;border-radius:20px 20px 0 0;max-height:72vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s}
+ .det.open{transform:none}
+ .det .x{display:block;position:absolute;top:10px;right:10px;border:0;background:var(--card);border-radius:99px;width:44px;height:44px;font-size:22px}
+ .lessons{grid-template-columns:minmax(0,1fr)}
+ .llist{display:none}
+ .lmobile{display:block;margin-bottom:16px}
+ .lmobile select{width:100%}
+ .st{grid-template-columns:28px minmax(0,1fr)}
+ .st .wk{grid-column:2;text-align:left;padding:0}
+ .st .dot{grid-row:1 / span 2;grid-column:1}
+ .st .tx{grid-column:2}
+}
+@media(max-width:600px){
+ .kgrid{grid-template-columns:30px repeat(5,minmax(0,1fr));gap:4px}
+ .kc{min-height:60px;padding:6px 2px 4px;border-radius:10px}
+ .opts button{font-size:19px}
+ table{font-size:14px}
+ .stack tr:first-child{display:none}
+ .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div>
+   <h1>日語從零開始<span>にほんご</span></h1>
+   <p>從五十音到 JLPT N4：26 課文法、500 多個分類單字、93 個動詞的完整變化、10 段情境會話。每個日文都能點一下聽發音。</p>
+  </div>
+  <div class="rate" role="group" aria-label="語音速度">語速
+   <button type="button" id="r-slow" aria-pressed="false">慢</button>
+   <button type="button" id="r-norm" aria-pressed="true">正常</button>
+  </div>
+ </div>
+ <div class="wrap">
+  <nav class="tabs" aria-label="課程單元">
+   <a href="#kana">五十音</a><a href="#sound">發音規則</a><a href="#quiz">練習測驗</a><a href="#lessons">文法課程</a><a href="#words">單字庫</a><a href="#verbs">動詞變化</a><a href="#talk">情境會話</a><a href="#path">學習路線</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- 五十音 -->
+<section class="view" id="v-kana">
+ <div class="band"><div class="wrap">
+  <div class="hd">
+   <div><h2>五十音：日語的字母</h2>
+   <p class="lead">日文用兩套表音字母：<b>平假名</b>寫一般的字和文法，<b>片假名</b>寫外來語。兩套發音完全一樣，只是字形不同。點任何一個字，看它從哪個漢字變來、怎麼記、怎麼唸。</p></div>
+   <div class="chips">
+    <div class="seg" role="group" aria-label="字表">
+     <button type="button" data-ks="h" aria-pressed="true">平假名</button><button type="button" data-ks="k" aria-pressed="false">片假名</button><button type="button" data-ks="b" aria-pressed="false">對照</button>
+    </div>
+    <label class="tg"><input type="checkbox" id="showR" checked> 顯示羅馬字</label>
+   </div>
+  </div>
+  <div class="kana-top">
+   <div>
+    <div class="kgrid" id="kgrid"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>已熟練</span><span><i style="background:#e0a420"></i>還在學</span><span><i style="background:var(--bad)"></i>常答錯</span><span>（顏色來自你的練習紀錄）</span></div>
+   </div>
+   <aside class="det" id="kdet" aria-live="polite"></aside>
+  </div>
+ </div></div>
+
+ <div class="band soft"><div class="wrap">
+  <h2>濁音與半濁音</h2>
+  <p class="lead">在假名右上角加兩點「゛」，聲音變「濁」（聲帶振動）：k→g、s→z、t→d、h→b。加一個小圈「゜」只有 h→p 一種，叫半濁音。不用新背字形，只要記住規則。</p>
+  <div id="daku"></div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <h2>拗音：兩個字合成一拍</h2>
+  <p class="lead">い段的字（き、し、ち…）後面加上<b>小寫</b>的ゃ・ゅ・ょ，兩個字要快速唸成一個音。例如 き＋ゃ＝きゃ（kya）。小字寫得比一般字小，位置偏左下；寫成大字意思就不同了：{{きゃく}}（客人）≠ {{きやく}}（規約）。</p>
+  <div id="yoon"></div>
+ </div></div>
+
+ <div class="band soft"><div class="wrap">
+  <h2>片假名的外來語組合</h2>
+  <p class="lead">為了拼寫外國話，片假名多了一些組合：在字後面加小寫的ァ・ィ・ゥ・ェ・ォ。長音用「ー」表示，例如 コーヒー（咖啡）。</p>
+  <div id="kx" class="mini"></div>
+  <h3>片假名最容易搞混的字</h3>
+  <div id="kp" class="pairs"></div>
+ </div></div>
+</section>
+
+<!-- 發音規則 -->
+<section class="view" id="v-sound">
+ <div class="band"><div class="wrap">
+  <h2>發音規則：讓日語聽起來像日語</h2>
+  <p class="lead">日語的發音其實比中文簡單：只有五個母音，沒有聲調。但有幾個「節奏」規則，是台灣人最容易忽略的。每個例子都可以點來聽。</p>
+  <div class="rules" id="rules">
+   <div class="rule"><h3>一、日語按「拍」來唸</h3>
+    <p>每個假名佔一拍，像打節拍器一樣平均。拗音（きょ）兩個字算一拍；促音っ、長音ー、撥音ん也各佔一拍。</p>
+    <div class="beats"><span>と</span><span>う</span><span>きょ</span><span>う</span></div><p>東京＝4拍，不是2拍。</p>
+    <div class="ex"><button data-say="東京"><b>とうきょう</b>東京（4拍）</button><button data-say="日本"><b>にっぽん</b>日本（4拍）</button><button data-say="新聞"><b>しんぶん</b>報紙（4拍）</button></div></div>
+   <div class="rule"><h3>二、五個母音</h3>
+    <p>あ（a）い（i）う（u）え（e）お（o）。う 的嘴唇不要嘟圓，比中文「ㄨ」更扁、更放鬆。</p>
+    <div class="ex"><button data-say="あいうえお"><b>あいうえお</b>五個母音</button><button data-say="あおい"><b>あおい</b>藍色的</button><button data-say="いえ"><b>いえ</b>家</button></div></div>
+   <div class="rule"><h3>三、清音與濁音</h3>
+    <p>濁音要讓聲帶振動。中文沒有真正的濁音，所以要特別練：唸「が」時，喉嚨要有震動感。意思會完全不同：</p>
+    <div class="ex"><button data-say="柿"><b>かき</b>柿子</button><button data-say="鍵"><b>かぎ</b>鑰匙</button><button data-say="天気"><b>てんき</b>天氣</button><button data-say="電気"><b>でんき</b>電燈</button></div></div>
+   <div class="rule"><h3>四、促音「っ」：停一拍</h3>
+    <p>小寫的っ不發音，而是<b>停頓一拍</b>，同時把下一個子音準備好。有沒有停頓，意思就不同：</p>
+    <div class="ex"><button data-say="来て"><b>きて</b>來</button><button data-say="切手"><b>きって</b>郵票</button><button data-say="音"><b>おと</b>聲音</button><button data-say="夫"><b>おっと</b>丈夫</button><button data-say="雑誌"><b>ざっし</b>雜誌</button></div></div>
+   <div class="rule"><h3>五、長音：拉長一拍</h3>
+    <p>母音拉長一拍。規則：あ段＋あ、い段＋い、う段＋う、え段＋い（せんせい）、お段＋う（とうきょう）。片假名用「ー」。</p>
+    <div class="ex"><button data-say="おばさん"><b>おばさん</b>阿姨</button><button data-say="おばあさん"><b>おばあさん</b>奶奶</button><button data-say="おじさん"><b>おじさん</b>叔叔</button><button data-say="おじいさん"><b>おじいさん</b>爺爺</button><button data-say="ビル"><b>ビル</b>大樓</button><button data-say="ビール"><b>ビール</b>啤酒</button></div></div>
+   <div class="rule"><h3>六、拗音要唸成一拍</h3>
+    <p>きゃ、しゅ、ちょ 要快速合成一個音。拗音和一般大字唸法不同，意思也不同：</p>
+    <div class="ex"><button data-say="病院"><b>びょういん</b>醫院</button><button data-say="美容院"><b>びよういん</b>美容院</button><button data-say="自由"><b>じゆう</b>自由</button><button data-say="十"><b>じゅう</b>十</button></div></div>
+   <div class="rule"><h3>七、撥音「ん」會變身</h3>
+    <p>ん 自己算一拍，但會依後面的音改變口型：接 m／b／p 唸成 m，接 k／g 唸成 ng，接 n／t／d 唸成 n。</p>
+    <div class="ex"><button data-say="散歩"><b>さんぽ</b>散步（m）</button><button data-say="りんご"><b>りんご</b>蘋果（ng）</button><button data-say="案内"><b>あんない</b>導覽（n）</button><button data-say="本"><b>ほん</b>書（句尾）</button></div></div>
+   <div class="rule"><h3>八、高低重音</h3>
+    <p>日語沒有四聲，而是用「高低」區分。紅線代表高音。初學不用刻意背，但要知道它存在，多聽多模仿：</p>
+    <div class="ex"><button data-say="箸"><span class="pitch"><span class="h">は</span><span>し</span></span>筷子</button><button data-say="橋"><span class="pitch"><span>は</span><span class="h">し</span></span>橋</button><button data-say="雨"><span class="pitch"><span class="h">あ</span><span>め</span></span>雨</button><button data-say="飴"><span class="pitch"><span>あ</span><span class="h">め</span></span>糖果</button></div></div>
+   <div class="rule"><h3>九、母音無聲化</h3>
+    <p>i 和 u 夾在無聲子音之間，或在句尾時，常常輕到幾乎聽不見。所以「です」聽起來像 des，「します」像 shimas。</p>
+    <div class="ex"><button data-say="です"><b>です</b>des</button><button data-say="します"><b>します</b>shimas</button><button data-say="好き"><b>すき</b>ski（喜歡）</button></div></div>
+   <div class="rule"><h3>十、三個助詞的特殊讀法</h3>
+    <p>當助詞用時：<b>は</b> 唸 wa，<b>へ</b> 唸 e，<b>を</b> 唸 o。只有這三個例外，其他時候照字唸。</p>
+    <div class="ex"><button data-say="私は学生です"><b>わたしは</b>wa</button><button data-say="日本へ行きます"><b>にほんへ</b>e</button><button data-say="水を飲みます"><b>みずを</b>o</button></div></div>
+   <div class="rule"><h3>十一、台灣人最常唸錯的音</h3>
+    <p><b>つ</b>（tsu）：舌尖頂上牙齦再放開，像「ㄘ」，不是「ㄐㄩ」。<b>ら行</b>：舌尖輕彈一下，不捲舌、也不是重重的ㄌ。<b>ふ</b>：雙唇輕吹氣，不咬下唇。<b>ん</b>：要確實佔一拍。</p>
+    <div class="ex"><button data-say="つくえ"><b>つくえ</b>書桌</button><button data-say="ありがとう"><b>ありがとう</b>謝謝</button><button data-say="富士山"><b>ふじさん</b>富士山</button><button data-say="こんにちは"><b>こんにちは</b>你好</button></div></div>
+   <div class="rule"><h3>十二、三種文字一起用</h3>
+    <p>一個日文句子通常混用三種字：<b>漢字</b>寫實詞（名詞、動詞語幹），<b>平假名</b>寫文法（助詞、詞尾），<b>片假名</b>寫外來語。</p>
+    <p class="jp" style="font-size:22px"><span style="color:var(--ai)">私</span>は<span style="color:var(--shu)">コーヒー</span>を<span style="color:var(--ai)">飲</span>みます。</p>
+    <p style="font-size:14px;color:var(--mute)">藍色：漢字　紅色：片假名　黑色：平假名</p>
+    <div class="ex"><button data-say="私はコーヒーを飲みます"><b>わたしはコーヒーをのみます</b>我喝咖啡</button></div></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 練習 -->
+<section class="view" id="v-quiz">
+ <div class="band"><div class="wrap">
+  <div class="hd"><div><h2>練習測驗</h2><p class="lead">答錯的字會更常出現，直到你記住為止。紀錄只存在這個瀏覽器裡。</p></div></div>
+  <div class="quiz">
+   <div class="qcard">
+    <div class="q" id="qq"></div>
+    <div id="qa"></div>
+    <div class="fb" id="qfb" aria-live="polite"></div>
+   </div>
+   <div class="set">
+    <div><span>題目範圍</span><div class="chips" id="qset"></div></div>
+    <div><span>題型</span><div class="chips" id="qmode"></div></div>
+    <div class="stat"><div><b id="s-n">0</b><span>本次答題</span></div><div><b id="s-p">–</b><span>正確率</span></div><div><b id="s-s">0</b><span>連續答對</span></div></div>
+    <div><span>五十音熟練度</span><div id="mast"></div></div>
+    <div><span>最常答錯的字</span><div class="weak" id="weak"></div></div>
+    <div><button type="button" class="btn" id="qreset">清除練習紀錄</button></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 文法 -->
+<section class="view" id="v-lessons">
+ <div class="band"><div class="wrap">
+  <div class="hd"><div><h2>文法課程</h2><p class="lead">26 課，從「AはBです」一路到敬語和被動。每課有重點、說明、例句（可播放）和練習題。</p></div>
+   <label class="tg"><input type="checkbox" id="furi" checked> 顯示漢字讀音</label></div>
+  <div class="lessons">
+   <div class="llist" id="llist" role="list"></div>
+   <div>
+    <div class="lmobile"><select id="lsel" aria-label="選擇課程"></select></div>
+    <article class="lesson" id="lesson"></article>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 單字 -->
+<section class="view" id="v-words">
+ <div class="band"><div class="wrap">
+  <div class="hd"><div><h2>單字庫</h2><p class="lead">依主題分類的常用單字，涵蓋 JLPT N5 核心詞彙。可以搜尋中文、假名或漢字，或切換成卡片模式背單字。</p></div>
+   <div class="seg" role="group" aria-label="顯示方式"><button type="button" id="wm-list" aria-pressed="true">列表</button><button type="button" id="wm-card" aria-pressed="false">卡片</button></div></div>
+  <div class="wtools"><input type="search" id="wq" placeholder="搜尋：例如 貓、ねこ、猫" aria-label="搜尋單字"></div>
+  <div class="chips" id="wcats" style="margin-bottom:16px"></div>
+  <div class="count" id="wcount"></div>
+  <div id="wout"></div>
+ </div></div>
+</section>
+
+<!-- 動詞 -->
+<section class="view" id="v-verbs">
+ <div class="band"><div class="wrap">
+  <div class="hd"><div><h2>動詞變化器</h2><p class="lead">選一個動詞，所有變化形一次排開，並告訴你為什麼這樣變。搭配文法課第 9、14、16、17、21、24、26 課使用。</p></div></div>
+  <div class="vtop">
+   <select id="vsel" aria-label="選擇動詞"></select>
+   <button type="button" class="btn" id="vrand">隨機一個</button>
+   <div class="chips" id="vgrp"></div>
+  </div>
+  <div id="vout"></div>
+ </div></div>
+</section>
+
+<!-- 會話 -->
+<section class="view" id="v-talk">
+ <div class="band"><div class="wrap">
+  <div class="hd"><div><h2>情境會話</h2><p class="lead">十個去日本一定會遇到的場景。先聽整段，再一句一句跟著唸，最後試著不看中文說出來。</p></div></div>
+  <div class="chips" id="tcats"></div>
+  <div id="tout"></div>
+ </div></div>
+</section>
+
+<!-- 學習路線 -->
+<section class="view" id="v-path">
+ <div class="band"><div class="wrap">
+  <h2>六個月學習路線</h2>
+  <p class="lead">每天 25 分鐘，六個月可以達到 JLPT N5、接近 N4 的程度。重點不是一次學很多，而是每天不中斷。</p>
+  <div class="steps" id="steps"></div>
+ </div></div>
+ <div class="band soft"><div class="wrap">
+  <h2>每天 25 分鐘怎麼用</h2>
+  <div class="daily" id="daily" style="margin-top:16px"></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>漢字：台灣人的超能力與陷阱</h2>
+  <p class="lead">日文常用漢字約 2,136 個，多數你一看就懂意思，這是華人最大的優勢。但要注意兩件事：</p>
+  <h4>一個漢字有兩種唸法</h4>
+  <p><b>音讀</b>：模仿古代中文的發音，多用在兩個漢字的詞（{{山脈[さんみゃく]}}）。<b>訓讀</b>：用日本原有的詞來唸，多用在單獨一個漢字（{{山[やま]}}）。例如「生」有超過十種唸法，所以背單字時一定要連讀音一起背，不要只看字。</p>
+  <h4>字形有些不一樣</h4>
+  <p>日文用的是「新字體」，介於繁體和簡體之間：{{学}}（學）、{{国}}（國）、{{気}}（氣）、{{駅}}（驛）、{{売}}（賣）、{{読}}（讀）。寫日文時要用日文字形。</p>
+  <h3>看起來懂、其實不是這個意思的詞</h3>
+  <div class="ff" id="ff"></div>
+ </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p>語音使用你裝置內建的日語語音（Text-to-Speech）。如果按了沒有聲音，請到系統設定加入「日本語」語音，或換用 Chrome、Safari、Edge。</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data-kana.js"></script>
+<script src="data-words.js"></script>
+<script src="data-lessons.js"></script>
+<script src="data-talk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
