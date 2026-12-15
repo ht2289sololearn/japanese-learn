@@ -11,3 +11,9 @@
 `course/` 是另一個更完整的版本：五十音（字源、記憶法、注音近似）、12 條發音規則、26 課文法（N5–N4）、500 多個分類單字、93 個動詞變化器、10 段情境會話，以及可記錄熟練度的假名／單字測驗。發音使用瀏覽器內建的日語語音。
 
 網址：https://ht2289sololearn.github.io/japanese-learn/course/
+
+## 語言學習網站文件包（kit/）
+
+把這個網站交給 AI，就能做出其他語言的版本。`kit/` 裡有使用說明、要貼給 AI 的指令、完整規格說明，以及打包好的 zip（內含日語版成品當參考範例）。
+
+下載：https://github.com/ht2289sololearn/japanese-learn/raw/main/kit/語言學習網站文件包.zip
